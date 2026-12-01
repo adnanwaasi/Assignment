@@ -1,0 +1,13 @@
+{
+  "name": "verify-submission-test-run",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runs the /verify-submission SKILL.md steps against the real Playwright and Postgres MCP servers",
+  "scripts": { "verify": "node run-skill-steps.mjs" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/server-postgres": "^0.6.2",
+    "@playwright/mcp": "^0.0.86"
+  }
+}

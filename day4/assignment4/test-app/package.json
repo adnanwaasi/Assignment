@@ -1,0 +1,9 @@
+{
+  "name": "register-test-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal registration form backed by Postgres, for testing /verify-submission",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "pg": "^8.13.0" }
+}
