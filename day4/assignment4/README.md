@@ -2,7 +2,7 @@
 
 **Track:** MCP & Claude Code · MCP + Skills Orchestration · Advanced
 
-**Goal:** One command submits a form through Playwright, confirms through the database MCP that the record was saved, and returns a four-section verification report.
+Problem statement: see [Day 4 README](../README.md#assignment-4).
 
 ```
 /verify-submission http://localhost:3000/register REF-001

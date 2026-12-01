@@ -2,7 +2,7 @@
 
 **Track:** MCP & Claude Code · MCP + Skills · Intermediate
 
-**Goal:** Let any team member get a data quality report with one command, `/data-health`, without writing SQL or exporting data.
+Problem statement: see [Day 4 README](../README.md#assignment-2).
 
 ## Contents
 

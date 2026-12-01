@@ -2,7 +2,7 @@
 
 **Track:** MCP & Claude Code · Configuration Scope · Intermediate
 
-**Goal:** Write correctly scoped settings files for a three-server MCP setup. Shared servers with no credentials go at project level, and each developer's own credentials go at user level.
+Problem statement: see [Day 4 README](../README.md#assignment-3).
 
 ## Scoping decisions
 

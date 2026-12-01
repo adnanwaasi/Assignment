@@ -2,7 +2,7 @@
 
 **Track:** MCP & Claude Code · Configuration · Easy
 
-**Goal:** Configure the Playwright MCP server in project-level settings, so the whole team gets browser automation with no API keys or personal credentials.
+Problem statement: see [Day 4 README](../README.md#assignment-1).
 
 ## Submission
 
