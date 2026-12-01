@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp"]
+    },
+    "deploy-api": {
+      "command": "node",
+      "args": ["mcp-servers/deploy-status/server.js"],
+      "env": {
+        "DEPLOY_API_URL": "${DEPLOY_API_URL}"
+      }
+    }
+  }
+}

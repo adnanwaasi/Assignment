@@ -4,6 +4,6 @@
 |---|------------|-------|--------|
 | 1 | Configure Your First MCP Server | MCP & Claude Code · Configuration | [`assignment1/`](assignment1/) |
 | 2 | Data Health Skill with Database MCP | MCP & Claude Code · MCP + Skills | [`assignment2/`](assignment2/) |
-| 3 | _TBD_ | _TBD_ | [`assignment3/`](assignment3/) |
+| 3 | Scope a Multi-Server Setup Correctly | MCP & Claude Code · Configuration Scope | [`assignment3/`](assignment3/) |
 | 4 | _TBD_ | _TBD_ | [`assignment4/`](assignment4/) |
 | 5 | _TBD_ | _TBD_ | [`assignment5/`](assignment5/) |
