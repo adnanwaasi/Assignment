@@ -1,0 +1,10 @@
+a41f9c2 feat(auth): add password reset via email (#142)
+9be03d1 fix: cart total ignored discount codes
+77c2e8a Merge branch 'main' into feature/dark-mode
+c13d0f4 feat(ui): support dark mode toggle in settings
+5e8a9b0 chore(deps): bump vitest to 2.1
+d2f61aa fix(api)!: return 404 instead of 200 with empty body for unknown orders (#151)
+0ab4e37 docs: document DATABASE_URL in SETUP.md
+e9c71b5 perf(db): add index on orders.created_at
+3f0d2c8 test(e2e): cover checkout with expired card
+b8a1e44 handle crash when profile photo upload is cancelled

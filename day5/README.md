@@ -4,7 +4,7 @@
 |---|------------|-------|----------|
 | 1 | [Write a Logging Hook](#assignment-1) | Easy | [`assignment1/`](assignment1/) |
 | 2 | [Analyse a Database Export](#assignment-2) | Intermediate | [`assignment2/`](assignment2/) |
-| 3 | _TBD_ | _TBD_ | [`assignment3/`](assignment3/) |
+| 3 | [Design a Complete Project Setup](#assignment-3) | Advanced | [`assignment3/`](assignment3/) |
 | 4 | _TBD_ | _TBD_ | [`assignment4/`](assignment4/) |
 | 5 | _TBD_ | _TBD_ | [`assignment5/`](assignment5/) |
 
@@ -79,3 +79,42 @@ Two files: `scripts/analyse-export.sh` (executable) and a sample `test-data.csv`
 - **Building a useful synthetic CSV:** A simple CSV with columns `id,name,email,age,score` works well. Add deliberate problems: one row with a blank `email`, one row where `id` is duplicated, and one row where `age` is `-5`. These are distinct enough that Claude's output should reference each one specifically, making the report easy to verify.
 - **Checking the exit code:** After the Claude invocation, check `$?`: `if [ $? -ne 0 ]; then echo "Claude invocation failed" >&2; exit 1; fi`. Or use `set -e` at the top of the script so any non-zero exit automatically propagates without needing explicit checks.
 - **Piping the CSV into Claude:** Use: `cat "$1" | claude -p "Analyse this CSV for data quality issues ..." --max-turns 1 --output-format text > analysis-report.md`. The piped CSV becomes Claude's context; the `-p` argument is the instruction. Check that `$1` is provided and the file exists before passing it.
+
+---
+
+## Assignment 3
+
+### Design a Complete Project Setup
+
+**Track:** Claude Code in Practice · Full Configuration  **Level:** Advanced  **Solution:** [`assignment3/`](assignment3/)
+
+#### Goal
+
+Design and implement a complete Claude Code configuration for a five-person development team, covering all six capability layers: CLAUDE.md, permissions, sessions/context, a custom skill, an MCP server, and at least two hooks.
+
+#### Scenario
+
+Design and implement a complete Claude Code configuration for a five-person development team working on a web application. The setup must cover all six capability layers: CLAUDE.md, permissions, sessions/context, a custom skill, an MCP server, and at least two hooks.
+
+The team context: they write TypeScript, use a local database for development, run Playwright for browser testing, and want Claude to help with code reviews and changelog generation. The project must be safe enough for a junior developer to use Claude Code without risking accidental damage to sensitive files.
+
+Deliverables: (1) a `CLAUDE.md` at the project root that is concise, specific, and includes an MCP Setup section and a Custom Skills section; (2) a `.claude/settings.json` with permissions, the Playwright MCP server, and at least two hooks (one PostToolUse for formatting, one Stop for a completion notification); (3) a `custom-skills/changelog/SKILL.md` for a `/changelog` skill that generates release notes from a list of commit messages; (4) a `SETUP.md` document that a new developer can follow to complete their personal user-level configuration in under ten minutes.
+
+#### Your Task
+
+- `CLAUDE.md` contains only specific, actionable instructions — no aspirational guidelines
+- Project `settings.json` is valid JSON with permissions, Playwright MCP, PostToolUse hook, and Stop hook
+- No credential values appear in any committed file — only environment variable names
+- `custom-skills/changelog/SKILL.md` exists with clear instructions for generating release notes
+- `SETUP.md` lists every environment variable the developer must export and explains what each is for
+- A new developer following `SETUP.md` can complete personal configuration without asking the team for help
+
+#### What to Submit
+
+Four files: `CLAUDE.md` (project root), `.claude/settings.json`, `custom-skills/changelog/SKILL.md`, and `SETUP.md`.
+
+#### Hints
+
+- **Order the layers — then test SETUP.md:** Write CLAUDE.md first — it informs everything else. Then set permissions based on what Claude actually needs to do. Then add the MCP server. Then write the skill. Then add hooks last, after the baseline behaviour is working. Each layer should feel necessary given what came before it. The best test of SETUP.md is to follow it yourself from a clean state — if you hit a step that raises a question not covered, add the answer before submitting.
+- **Junior developer safety:** For a setup safe enough for a junior developer, the permission denylist is more important than the allowlist. Deny: write access to any infrastructure or deployment directory, access to `.env` files, and any Bash command that contains `rm -rf` or `DROP`. Being explicit about what is off-limits is clearer and more robust than trying to enumerate everything that is allowed.
+- **Writing a useful /changelog skill:** The SKILL.md for `/changelog` should tell Claude: (1) to read commit messages from the `$ARGUMENTS` or from stdin; (2) group them into categories (Features, Fixes, Chores); (3) write one sentence per commit in plain English; (4) output as Markdown with a dated header. Test it with a sample set of commit messages before declaring it done.
