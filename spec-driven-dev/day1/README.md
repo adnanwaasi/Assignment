@@ -55,8 +55,25 @@ The five assignments cover four SDD stages. Each adds one section to a single **
 
 ---
 
+## RetailFlow starter app
+
+Setup prompt (input): [`starter-app-prompt.md`](starter-app-prompt.md)
+
+### What the app includes
+
+| ✅ What works | ⚠️ Broken by design: do not fix yet |
+|--------------|--------------------------------------|
+| **Product listing:** 6 items with price, description, and Add to Cart | **No timeout on the checkout fetch:** spinner runs indefinitely under peak load |
+| **Cart:** add items, view totals, proceed to checkout | **Pay Now button stays active after click:** duplicate submissions are possible |
+| **Checkout form:** name, email, card number fields | **No timeout-specific error state:** only a generic network failure message exists |
+| **Order confirmation** on successful payment (normal mode) | **No elapsed time shown or estimated wait:** user has no signal that something is wrong |
+| **Simulation toggle bar:** switch peak load on/off while the app is running | |
+
+---
+
 ## Status
 
-- [x] Case study recorded (pages 7 of 9)
-- [ ] Starter app setup (next page)
+- [x] Case study recorded
+- [x] Starter app setup prompt and "what the app includes" recorded
+- [ ] Starter app built: **waiting for approval**
 - [ ] Part 1 onward: **waiting for approval before any development**
