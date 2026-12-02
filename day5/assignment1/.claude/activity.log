@@ -1,0 +1,6 @@
+2026-12-02T16:35:21+0530 | Write | /tmp/ht/proj/hello.txt
+2026-12-02T16:35:22+0530 | Read | /tmp/ht/proj/hello.txt
+2026-12-02T16:35:23+0530 | Edit | /tmp/ht/proj/hello.txt
+2026-12-02T16:35:24+0530 | Bash | ls -la && cat hello.txt
+2026-12-02T16:35:25+0530 | Glob | **/*.txt
+2026-12-02T16:35:26+0530 | TodoWrite | -
