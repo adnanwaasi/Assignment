@@ -1,0 +1,11 @@
+id,name,email,age,score
+1,Aarav Sharma,aarav.sharma@example.com,28,82
+2,Priya Nair,priya.nair@example.com,34,91
+3,Rohan Mehta,,41,67
+4,Sneha Iyer,sneha.iyer@example.com,25,74
+5,Vikram Rao,vikram.rao@example.com,-5,88
+6,Ananya Gupta,ananya.gupta@example.com,30,79
+4,Karan Singh,karan.singh@example.com,37,85
+8,Meera Pillai,meera.pillai@example.com,29,150
+9,Arjun Desai,arjun.desai.example.com,45,72
+10,Kavya Reddy,kavya.reddy@example.com,32,95
