@@ -1,0 +1,284 @@
+{
+  "A_peak_on_desktop": {
+    "scenario": "peak-on-desktop",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "checkout_requests_sent": 1,
+    "timeline": [
+      {
+        "t": 0.05,
+        "visible": true,
+        "text": "Processing payment... 0s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 1.08,
+        "visible": true,
+        "text": "Processing payment... 1s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 2.14,
+        "visible": true,
+        "text": "Processing payment... 2s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 3.06,
+        "visible": true,
+        "text": "Processing payment... 3s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 4.09,
+        "visible": true,
+        "text": "Processing payment... 4s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 5.07,
+        "visible": true,
+        "text": "Processing payment... 5s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 6.11,
+        "visible": true,
+        "text": "Processing payment... 6s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 7.14,
+        "visible": true,
+        "text": "Processing payment... 7s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 8.06,
+        "visible": true,
+        "text": "Processing payment... 8s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 9.09,
+        "visible": true,
+        "text": "Processing payment... 9s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 9.6,
+        "visible": true,
+        "text": "We couldn't confirm your payment. It may or may not have gone through. Check your email for an order confirmation before trying again. Your cart has been kept.",
+        "className": "payment-status status-unconfirmed",
+        "spinner": false,
+        "payDisabled": false,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      }
+    ],
+    "final": {
+      "visible": true,
+      "text": "We couldn't confirm your payment. It may or may not have gone through. Check your email for an order confirmation before trying again. Your cart has been kept.",
+      "className": "payment-status status-unconfirmed",
+      "spinner": false,
+      "payDisabled": false,
+      "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+    },
+    "horizontal_overflow": false,
+    "horizontal_overflow_while_pending": false
+  },
+  "B_peak_off": {
+    "scenario": "peak-off",
+    "confirmation_ms": 471,
+    "final": {
+      "visible": true,
+      "text": "Order confirmed! Your order ID is ROUH7K.",
+      "className": "payment-status status-success",
+      "spinner": false,
+      "payDisabled": true,
+      "cart": "[]"
+    }
+  },
+  "C_peak_on_375px": {
+    "scenario": "peak-on-375px",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "checkout_requests_sent": 1,
+    "timeline": [
+      {
+        "t": 0.04,
+        "visible": true,
+        "text": "Processing payment... 0s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 1.06,
+        "visible": true,
+        "text": "Processing payment... 1s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 2.09,
+        "visible": true,
+        "text": "Processing payment... 2s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 3.13,
+        "visible": true,
+        "text": "Processing payment... 3s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 4.05,
+        "visible": true,
+        "text": "Processing payment... 4s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 5.13,
+        "visible": true,
+        "text": "Processing payment... 5s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 6.06,
+        "visible": true,
+        "text": "Processing payment... 6s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 7.08,
+        "visible": true,
+        "text": "Processing payment... 7s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 8.11,
+        "visible": true,
+        "text": "Processing payment... 8s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 9.04,
+        "visible": true,
+        "text": "Processing payment... 9s",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": true,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      },
+      {
+        "t": 9.55,
+        "visible": true,
+        "text": "We couldn't confirm your payment. It may or may not have gone through. Check your email for an order confirmation before trying again. Your cart has been kept.",
+        "className": "payment-status status-unconfirmed",
+        "spinner": false,
+        "payDisabled": false,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      }
+    ],
+    "final": {
+      "visible": true,
+      "text": "We couldn't confirm your payment. It may or may not have gone through. Check your email for an order confirmation before trying again. Your cart has been kept.",
+      "className": "payment-status status-unconfirmed",
+      "spinner": false,
+      "payDisabled": false,
+      "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+    },
+    "horizontal_overflow": false,
+    "horizontal_overflow_while_pending": false
+  },
+  "D_network_failure": {
+    "scenario": "network-failure",
+    "final": {
+      "visible": true,
+      "text": "Payment failed. Please try again.",
+      "className": "payment-status status-error",
+      "spinner": false,
+      "payDisabled": false,
+      "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+    }
+  },
+  "E_retry_after_unconfirmed": {
+    "scenario": "retry-after-unconfirmed",
+    "after_timeout": {
+      "visible": true,
+      "text": "We couldn't confirm your payment. It may or may not have gone through. Check your email for an order confirmation before trying again. Your cart has been kept.",
+      "className": "payment-status status-unconfirmed",
+      "spinner": false,
+      "payDisabled": false,
+      "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+    },
+    "retry_confirmation_ms": 576,
+    "after_retry": {
+      "visible": true,
+      "text": "Order confirmed! Your order ID is 7OK7JF.",
+      "className": "payment-status status-success",
+      "spinner": false,
+      "payDisabled": true,
+      "cart": "[]"
+    },
+    "checkout_requests_sent": 2
+  }
+}

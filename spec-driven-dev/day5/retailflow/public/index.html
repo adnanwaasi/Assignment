@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetailFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sim-bar" id="sim-bar">
+    <span>Peak load:</span>
+    <span id="peak-status">OFF</span>
+    <button id="toggle-peak-btn">Enable Peak Load</button>
+  </div>
+
+  <nav class="navbar">
+    <span class="logo">RetailFlow</span>
+    <button id="cart-btn" class="cart-icon-btn" aria-label="Open cart">
+      🛒<span id="cart-count" class="cart-badge">0</span>
+    </button>
+  </nav>
+
+  <div class="main-content">
+    <h2>Our Products</h2>
+    <div id="product-grid" class="product-grid"></div>
+  </div>
+
+  <div id="cart-panel" class="cart-panel">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="close-cart" aria-label="Close cart">x</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div id="cart-total" class="cart-total">Total: £0.00</div>
+      <button id="checkout-btn" class="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

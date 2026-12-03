@@ -1,0 +1,12 @@
+--- run 1
+200 0.551283
+exit=0
+{"success":true,"orderId":"14O5NP"}
+--- run 2
+200 0.570003
+exit=0
+{"success":true,"orderId":"W95Q7W"}
+--- run 3
+200 0.440185
+exit=0
+{"success":true,"orderId":"UI5BWT"}
