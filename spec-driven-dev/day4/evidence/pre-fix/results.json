@@ -1,0 +1,81 @@
+{
+  "A_peak_on_desktop": {
+    "scenario": "peak-on-desktop",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "checkout_requests_sent": 3,
+    "timeline": [
+      {
+        "t": 0.05,
+        "visible": true,
+        "text": "Processing payment...",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": false,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      }
+    ],
+    "final": {
+      "visible": true,
+      "text": "Processing payment...",
+      "className": "payment-status",
+      "spinner": true,
+      "payDisabled": false,
+      "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+    },
+    "horizontal_overflow": false
+  },
+  "B_peak_off": {
+    "scenario": "peak-off",
+    "confirmation_ms": 590,
+    "final": {
+      "visible": true,
+      "text": "Order confirmed! Your order ID is HSUUV6.",
+      "className": "payment-status status-success",
+      "spinner": false,
+      "payDisabled": false,
+      "cart": "[]"
+    }
+  },
+  "C_peak_on_375px": {
+    "scenario": "peak-on-375px",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "checkout_requests_sent": 1,
+    "timeline": [
+      {
+        "t": 0.04,
+        "visible": true,
+        "text": "Processing payment...",
+        "className": "payment-status",
+        "spinner": true,
+        "payDisabled": false,
+        "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+      }
+    ],
+    "final": {
+      "visible": true,
+      "text": "Processing payment...",
+      "className": "payment-status",
+      "spinner": true,
+      "payDisabled": false,
+      "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+    },
+    "horizontal_overflow": false
+  },
+  "D_network_failure": {
+    "scenario": "network-failure",
+    "final": {
+      "visible": true,
+      "text": "Payment failed. Please try again.",
+      "className": "payment-status status-error",
+      "spinner": false,
+      "payDisabled": false,
+      "cart": "[{\"id\":1,\"name\":\"Trail Running Shoes\",\"price\":89.99,\"emoji\":\"\ud83c\udfc3\",\"quantity\":1}]"
+    }
+  }
+}

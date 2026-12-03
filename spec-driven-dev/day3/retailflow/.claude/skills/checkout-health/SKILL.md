@@ -67,5 +67,20 @@ Follow these in order. Don't change the URL, payload, number of runs or threshol
 
 ## Test Result
 
-> **Pending: needs the running RetailFlow starter app.**
-> The starter app hasn't been built yet (waiting for approval). Once it's running with **peak load off**, run `/checkout-health` and paste the report here as the **pre-fix baseline**: the three response times, slowest, threshold (3000 ms, AC6), verdict, and any errors or missing responses.
+Pre-fix baseline, peak load **off**, 2026-12-03, running RetailFlow starter app (`npm start`). The skill's Steps were followed exactly: the same `curl` command, 3 runs, one after another.
+
+```text
+checkout-health report
+Endpoint:        POST http://localhost:3000/api/checkout
+Runs:            3
+Response times:  479 ms, 429 ms, 404 ms
+Slowest:         479 ms
+Threshold:       3000 ms
+Source:          AC6 (project-spec.md): "With peak load off, a payment shows the order confirmation with an order ID within 3 seconds, and the cart is empty afterwards."
+Order IDs:       GBTYZR, O3LWBR, 6IFZO1
+Verdict:         Passed
+Errors:          none
+```
+Pre-fix baseline
+
+Raw results: `200 0.478875` / `200 0.428754` / `200 0.403614`, all `exit=0` with `{"success":true,…}`. Normal-mode checkout already meets AC6. The broken part of US-01 is peak mode, where the server never answers. The skill deliberately doesn't run in peak mode (that's AC1, checked in the browser in Part 4).

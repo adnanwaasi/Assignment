@@ -115,30 +115,72 @@ if (document.getElementById('payment-form')) {
     `<div class="cart-total">Total: ${formatPrice(getCartTotal(cart))}</div>`;
 
   const status = document.getElementById('payment-status');
+  const payBtn = document.getElementById('pay-btn');
 
-  // Intentional issues (training exercise): no timeout, no AbortController,
-  // Pay Now is not disabled, no elapsed time shown.
+  // AC1 / G2: give up waiting before the spec's 10-second limit, so the outcome
+  // message is already on screen when 10 seconds have passed.
+  const PAYMENT_TIME_LIMIT_MS = 9500;
+  let paymentInProgress = false;
+
   function handlePayment(event) {
     event.preventDefault();
 
+    // AC3 / G3: one payment request per attempt, so repeat taps are ignored.
+    if (paymentInProgress) return;
+    paymentInProgress = true;
+    payBtn.disabled = true;
+
+    // AC4 / G4: show elapsed waiting time, updated every second, from the tap.
+    const startedAt = Date.now();
     status.className = 'payment-status';
-    status.innerHTML = '<div class="spinner"></div><p>Processing payment...</p>';
+    status.innerHTML =
+      '<div class="spinner"></div>' +
+      '<p>Processing payment... <span id="payment-elapsed">0</span>s</p>';
     status.style.display = 'block';
+    const elapsedEl = document.getElementById('payment-elapsed');
+    const ticker = setInterval(() => {
+      elapsedEl.textContent = Math.floor((Date.now() - startedAt) / 1000);
+    }, 1000);
+
+    // AC1 / G2: cancel the request in the browser if the processor stays silent (C1: server unchanged).
+    const controller = new AbortController();
+    const timeLimit = setTimeout(() => controller.abort(), PAYMENT_TIME_LIMIT_MS);
+
+    function endAttempt() {
+      clearTimeout(timeLimit);
+      clearInterval(ticker);
+      paymentInProgress = false;
+      payBtn.disabled = false;
+    }
 
     fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ cart: getCart() })
+      body: JSON.stringify({ cart: getCart() }),
+      signal: controller.signal
     })
       .then((res) => res.json())
       .then((data) => {
+        // AC6 / G5: normal-mode confirmation unchanged.
+        endAttempt();
+        payBtn.disabled = true; // order placed, so nothing left to pay for
         saveCart([]);
         status.className = 'payment-status status-success';
         status.innerHTML = `<p>Order confirmed! Your order ID is <strong>${data.orderId}</strong>.</p>`;
       })
-      .catch(() => {
-        status.className = 'payment-status status-error';
-        status.innerHTML = '<p>Payment failed. Please try again.</p>';
+      .catch((err) => {
+        endAttempt();
+        if (err.name === 'AbortError') {
+          // AC1, AC2: a distinct "could not be confirmed" outcome.
+          // AC5: the cart is left as it is, and Pay Now works again.
+          status.className = 'payment-status status-unconfirmed';
+          status.innerHTML =
+            '<p><strong>We couldn\'t confirm your payment.</strong></p>' +
+            '<p>It may or may not have gone through. Check your email for an order confirmation before trying again. Your cart has been kept.</p>';
+        } else {
+          status.className = 'payment-status status-error';
+          status.innerHTML = '<p>Payment failed. Please try again.</p>';
+        }
       });
   }
 

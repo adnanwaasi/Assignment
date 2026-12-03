@@ -312,3 +312,19 @@ body {
   background: #fef2f2;
   color: #991b1b;
 }
+
+/* AC1, AC2, AC7: "could not be confirmed" outcome (amber), reusing the payment-status box */
+.status-unconfirmed {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.status-unconfirmed p {
+  margin: 0.25rem 0;
+}
+
+/* AC3: show that Pay Now is unavailable while a payment is pending */
+.pay-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

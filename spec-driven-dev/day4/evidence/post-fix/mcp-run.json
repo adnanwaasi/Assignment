@@ -1,0 +1,227 @@
+{
+  "peak_load_during_test": "ON",
+  "tools_called": [
+    {
+      "tool": "browser_navigate",
+      "args": {
+        "url": "http://localhost:3000"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_click",
+      "args": {
+        "element": "Enable Peak Load button",
+        "target": "e5"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_wait_for",
+      "args": {
+        "text": "Disable Peak Load"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_click",
+      "args": {
+        "element": "Add to Cart (Trail Running Shoes)",
+        "target": "e18"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_click",
+      "args": {
+        "element": "cart button",
+        "target": "e8"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_click",
+      "args": {
+        "element": "Checkout button",
+        "target": "e57"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_wait_for",
+      "args": {
+        "text": "Payment Details"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_type",
+      "args": {
+        "element": "Full name",
+        "target": "f1e16",
+        "text": "Sam Shopper"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_type",
+      "args": {
+        "element": "Email",
+        "target": "f1e18",
+        "text": "sam@example.com"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_type",
+      "args": {
+        "element": "Card number",
+        "target": "f1e20",
+        "text": "4242 4242 4242 4242"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_type",
+      "args": {
+        "element": "Expiry",
+        "target": "f1e24",
+        "text": "12/28"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_type",
+      "args": {
+        "element": "CVV",
+        "target": "f1e27",
+        "text": "123"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_click",
+      "args": {
+        "element": "Pay Now button",
+        "target": "f1e28"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_wait_for",
+      "args": {
+        "time": 15
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_navigate",
+      "args": {
+        "url": "http://localhost:3000"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_snapshot",
+      "args": {},
+      "isError": false
+    },
+    {
+      "tool": "browser_click",
+      "args": {
+        "element": "peak toggle (turn back off)",
+        "target": "f2e5"
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_wait_for",
+      "args": {
+        "time": 1
+      },
+      "isError": false
+    },
+    {
+      "tool": "browser_close",
+      "args": {},
+      "isError": false
+    }
+  ],
+  "snapshot_right_after_pay_now": "heading \"Payment Details\" [level=3] [ref=f1e13]\n      - generic [ref=f1e14]:\n        - generic [ref=f1e15]: Full name\n        - textbox \"Full name\" [ref=f1e16]: Sam Shopper\n        - generic [ref=f1e17]: Email\n        - textbox \"Email\" [ref=f1e18]:\n          - /placeholder: you@example.com\n          - text: sam@example.com\n        - generic [ref=f1e19]: Card number\n        - textbox \"Card number\" [ref=f1e20]:\n          - /placeholder: 4242 4242 4242 4242\n          - text: 4242 4242 4242 4242\n        - generic [ref=f1e21]:\n          - generic [ref=f1e22]:\n            - generic [ref=f1e23]: Expiry\n            - textbox \"Expiry\" [ref=f1e24]:\n              - /placeholder: MM/YY\n              - text: 12/28\n          - generic [ref=f1e25]:\n            - generic [ref=f1e26]: CVV\n            - textbox \"CVV\" [ref=f1e27]: \"123\"\n        - button \"Pay Now\" [disabled] [ref=f1e28]\n      - paragraph [ref=f1e31]: Processing payment... 6s\n```",
+  "snapshot_after_15_seconds": "heading \"Payment Details\" [level=3] [ref=f1e13]\n      - generic [ref=f1e14]:\n        - generic [ref=f1e15]: Full name\n        - textbox \"Full name\" [ref=f1e16]: Sam Shopper\n        - generic [ref=f1e17]: Email\n        - textbox \"Email\" [ref=f1e18]:\n          - /placeholder: you@example.com\n          - text: sam@example.com\n        - generic [ref=f1e19]: Card number\n        - textbox \"Card number\" [ref=f1e20]:\n          - /placeholder: 4242 4242 4242 4242\n          - text: 4242 4242 4242 4242\n        - generic [ref=f1e21]:\n          - generic [ref=f1e22]:\n            - generic [ref=f1e23]: Expiry\n            - textbox \"Expiry\" [ref=f1e24]:\n              - /placeholder: MM/YY\n              - text: 12/28\n          - generic [ref=f1e25]:\n            - generic [ref=f1e26]: CVV\n            - textbox \"CVV\" [ref=f1e27]: \"123\"\n        - button \"Pay Now\" [ref=f1e28] [cursor=pointer]\n      - generic [ref=f1e29]:\n        - paragraph [ref=f1e32]:\n          - strong [ref=f1e33]: We couldn't confirm your payment.\n        - paragraph [ref=f1e34]: It may or may not have gone through. Check your email for an order confirmation before trying again. Your cart has been kept.\n```"
+}

@@ -30,4 +30,9 @@ Derived from the spec's Constraints (C1–C7):
 
 ## Tools
 
-_TBD: to be populated in Part 4._
+| Tool | Type | What it does for this project |
+|------|------|-------------------------------|
+| `playwright` | MCP server (`.mcp.json`: `npx @playwright/mcp@latest`) | Drives a real browser against `http://localhost:3000` to check on-screen outcomes in peak and normal mode (AC1–AC5, AC7) |
+| `/checkout-health` | Skill (`.claude/skills/checkout-health/`) | Times `POST /api/checkout` 3× and reports Passed/Failed against AC6's 3000 ms. Run with peak load **off** |
+
+Start the app with `npm start` before using either. Put peak load back to OFF after any browser test.

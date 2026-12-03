@@ -2,7 +2,7 @@
 
 **Platform:** RetailFlow, a multi-retailer e-commerce platform (shopper web and mobile app plus retailer portal)
 **User story:** US-01 · Sam, Mobile Shopper · "Checkout hangs under peak load"
-**Spec status:** Part 1 (Specify) and Part 2 (Plan) complete · Parts 3–5 will be added to this file
+**Spec status:** Parts 1–4 complete (Specify, Plan, Skill, Implement) · Part 5 (Validate) will be added to this file
 
 ---
 
@@ -78,7 +78,7 @@ Each criterion is answered **yes or no** by checking the running app or a delive
 |----|-----------|------|--------------|
 | **AC1** | With peak load **on**, within **10 seconds** of tapping Pay Now the loading indicator is gone and a message says the payment **could not be confirmed**. | G2 | Running app, stopwatch |
 | **AC2** | That "could not be confirmed" message is **different from** the network-failure message. It says the payment **may or may not have gone through** and tells the shopper to **check for a confirmation email before trying again**. | G2, G3 | Running app: compare the two messages |
-| **AC3** | Tapping Pay Now **repeatedly** during one attempt results in **exactly one** payment request reaching the server. | G3 | Server request log during a test |
+| **AC3** | Tapping Pay Now **repeatedly** during one attempt results in **exactly one** payment request reaching the server. | G3 | Count of payment requests reaching the server during a test (browser network log, or a server request log if one exists) |
 | **AC4** | While a payment is pending, an **elapsed-time counter** is visible and goes up **once per second**, starting from the tap. | G4 | Running app, watch the counter |
 | **AC5** | After a "could not be confirmed" outcome, the **cart still holds the same items** and Pay Now works again, so the shopper can retry without re-adding products. | G1, G2 | Running app |
 | **AC6** | With peak load **off**, a payment shows the **order confirmation with an order ID within 3 seconds**, and the cart is empty afterwards. | G5 | Running app, stopwatch |
@@ -134,13 +134,63 @@ Each criterion is answered **yes or no** by checking the running app or a delive
 
 ---
 
+## Implementation (Part 4)
+
+### Tooling decision: Playwright MCP
+
+**Why browser automation:** **AC1** ("within 10 seconds of tapping Pay Now the loading indicator is gone and a message says the payment could not be confirmed") can only be judged by watching the checkout **screen**. In peak mode the server never answers, so the `checkout-health` skill (which times the server) has nothing to measure, and it can't see the spinner, the message or the button. AC2, AC3, AC4, AC5 and AC7 are also on-screen outcomes. That is why **Playwright MCP** was added: it traces to AC1 first, then to AC2–AC5 and AC7.
+
+**Config:** project-level [`.mcp.json`](.mcp.json): server `playwright`, command `npx`, args `["@playwright/mcp@latest"]`. No API keys or environment variables. The server launches a local browser.
+
+### Pre-fix observation (Playwright, peak load ON)
+
+Prompt: *"Navigate to localhost:3000, click Enable Peak Load, add Trail Running Shoes to the cart, proceed to checkout, fill in the form, click Pay Now, wait 15 seconds and tell me exactly what appears on screen."*
+
+- **What the user sees:** a spinner and "Processing payment..." from 0 s to 15 s, unchanged (also unchanged after 12 s at 375 px).
+- **Did the spinner resolve?** No.
+- **Any error?** None: no message, no elapsed time, no cancel option.
+- **Duplicate risk:** Pay Now stayed enabled. Two extra taps sent **3 payment requests** in total.
+- **Cart:** still saved, with nothing telling the shopper whether they'd been charged.
+- **Normal mode (peak off) for comparison:** "Order confirmed! Your order ID is HSUUV6." after **590 ms**.
+
+### Changes: each file traced to an Acceptance Criterion
+
+| File | Change | AC |
+|------|--------|----|
+| `public/app.js` | Cancel the payment request in the browser after **9.5 s** (`AbortController`), so the outcome is on screen inside the 10 s limit | **AC1** |
+| `public/app.js` | When the request is cancelled, show "We couldn't confirm your payment. It may or may not have gone through. Check your email for an order confirmation before trying again. Your cart has been kept." This is separate from the unchanged network-failure message | **AC2** |
+| `public/app.js` | Disable Pay Now and ignore repeat submits while an attempt is pending | **AC3** |
+| `public/app.js` | "Processing payment... Ns" counter, updated every second from the tap | **AC4** |
+| `public/app.js` | On "could not be confirmed": cart left as is, Pay Now enabled again | **AC5** |
+| `public/app.js` | Success path unchanged (confirmation + order ID, cart cleared). Pay Now stays disabled after a confirmed order | **AC6** |
+| `public/style.css` | `.status-unconfirmed` (amber), reusing the payment-status box, plus a disabled Pay Now style. No layout change (O6) | **AC1, AC2, AC3, AC7** |
+
+**Not changed:** `server.js` (the payment processor stand-in, **C1**), `package.json` (no new dependencies, **C2**). No card data is stored or logged (**C3**). `AbortController` is supported by every browser in **C7**.
+
+**Beyond the Part 2 plan:** that plan covered **G2** only. AC3 (disable Pay Now) and AC4 (elapsed counter) were added in implementation because they are Acceptance Criteria in this spec. Both passed the same two-question check: no Constraint touched, no Out of Scope work.
+
+### Post-fix result (same Playwright test, peak load ON)
+
+- **Spinner:** shown with "Processing payment... 0s → 9s", counting up once per second. Pay Now **disabled** throughout.
+- **Outcome:** at **9.55 s** (9.61 s at 375 px) the spinner is replaced by the amber "We couldn't confirm your payment…" message, inside the 10 s bound in AC1.
+- **Duplicates:** two extra taps → **1 payment request** in total (was 3).
+- **After the outcome:** cart still holds Trail Running Shoes. Pay Now enabled again.
+- **375 px:** pending and outcome states fully visible, no horizontal scroll.
+- **Peak load OFF:** "Order confirmed! Your order ID is WP73AR." after **458 ms**, cart empty.
+- **Network failure** (request blocked): "Payment failed. Please try again." Different from the AC2 message.
+- **Through the Playwright MCP server itself** (34 tool calls, 0 errors): 6 s after Pay Now the snapshot shows `button "Pay Now" [disabled]` and "Processing payment... 6s". After `browser_wait_for 15` it shows "We couldn't confirm your payment." and an enabled Pay Now.
+
+Evidence: `spec-driven-dev/day4/evidence/` (`pre-fix/`, `post-fix/`, scripts and screenshots).
+
+---
+
 ## App Observations
 
-> **Pending: to be written after reproducing the bug in the running starter app.**
-> The RetailFlow starter app hasn't been built yet (waiting for approval). Once it's running: enable **Peak Load**, add an item, attempt checkout, then replace this note with one paragraph covering what the shopper sees (the spinner), the absence of feedback, and the duplicate-submit risk.
+With **Peak Load** enabled, I added Trail Running Shoes to the cart, filled in the payment form and tapped **Pay Now**. The payment area showed a spinning circle and the text "Processing payment..." and **nothing else changed**: 15 seconds later the screen was identical (12 seconds at 375 px wide). There was no error message, no elapsed time and no way to cancel. **Pay Now stayed blue and clickable** the whole time. Tapping it twice more sent **two more payment requests (3 in total)**, each of which would be a separate charge if the processor later answered. That is the duplicate-submit risk. The cart was still saved, so nothing on screen told the shopper whether they had been charged. With peak load off, the same flow showed "Order confirmed! Your order ID is …" after 590 ms. _(Observed 2026-12-03 in the running starter app, using a scripted Playwright browser run; screenshots are in `spec-driven-dev/day4/evidence/pre-fix/`.)_
 
 ---
 
 ## Change Log
 
 - **2026-12-02 · Part 2 (Plan):** Added **C7 (supported browsers)**. Plan step 1 relies on the browser's built-in way to cancel a request, but the spec never said which browsers must be supported. Plan review needed that limit written down before approving.
+- **2026-12-03 · Part 4 (Implement):** AC3's "How to check" changed from "Server request log during a test" to counting payment requests reaching the server. The starter app has no server request log, and adding one would change `server.js` (C1). The criterion itself is unchanged.
