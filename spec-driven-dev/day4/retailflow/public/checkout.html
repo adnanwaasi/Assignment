@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — RetailFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">← RetailFlow</a>
+  </nav>
+
+  <div class="main-content checkout-page">
+    <h2>Checkout</h2>
+    <div id="order-summary"></div>
+
+    <div class="checkout-card">
+      <h3>Payment Details</h3>
+      <form id="payment-form">
+        <label for="name">Full name</label>
+        <input id="name" type="text" placeholder="Full name" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+
+        <label for="card">Card number</label>
+        <input id="card" type="text" placeholder="4242 4242 4242 4242" maxlength="19">
+
+        <div class="form-row">
+          <div>
+            <label for="expiry">Expiry</label>
+            <input id="expiry" type="text" placeholder="MM/YY" maxlength="5">
+          </div>
+          <div>
+            <label for="cvv">CVV</label>
+            <input id="cvv" type="text" placeholder="CVV" maxlength="3">
+          </div>
+        </div>
+
+        <button id="pay-btn" class="pay-btn" type="submit">Pay Now</button>
+      </form>
+
+      <div id="payment-status" class="payment-status" style="display:none"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
