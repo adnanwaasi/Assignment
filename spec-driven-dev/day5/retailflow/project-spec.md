@@ -210,7 +210,7 @@ Validated **2026-12-03** against the running app (`npm start`, fixed version), u
 
 ### Boundaries check (CLAUDE.md, against the files changed in Part 4)
 
-The fix changed only `public/app.js` and `public/style.css` (`git diff c738a3b b12ac77`).
+The fix changed only `public/app.js` and `public/style.css` (`git diff 67bb819 a59b143`).
 
 | Boundary | Respected? | Why |
 |----------|-----------|-----|

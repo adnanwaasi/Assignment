@@ -95,7 +95,7 @@ To repeat the check in Claude Code: `npm start` → `claude` → `/mcp` → past
 
 ## Status
 
-- [x] Starter app built (commit `c738a3b`), bug reproduced
+- [x] Starter app built (commit `67bb819`), bug reproduced
 - [x] Playwright MCP configured and connecting
 - [x] Fix applied, every changed file traced to an AC
 - [x] Post-fix browser run: all checks pass
