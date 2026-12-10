@@ -1,0 +1,79 @@
+[server]
+# Serves ./static (the bundled fonts) at app/static/.
+enableStaticServing = true
+maxUploadSize = 200
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[theme]
+base = "light"
+primaryColor = "#1D2A44"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F4F3"
+textColor = "#252B36"
+linkColor = "#1D2A44"
+linkUnderline = true
+borderColor = "#D5DBE0"
+showWidgetBorder = true
+baseRadius = "6px"
+buttonRadius = "6px"
+baseFontSize = 16
+font = "Atkinson Hyperlegible Next, sans-serif"
+headingFont = "Atkinson Hyperlegible Next, sans-serif"
+headingFontSizes = ["2rem", "1.45rem", "1.2rem", "1.05rem", "1rem", "0.9rem"]
+headingFontWeights = [700, 700, 700, 600, 600, 600]
+codeFont = "Atkinson Hyperlegible Mono, monospace"
+codeBackgroundColor = "#F2F4F3"
+metricValueFontSize = "1.6rem"
+dataframeHeaderBackgroundColor = "#F2F4F3"
+# Highlighter yellow marks what a person should check: citations, cited passages, approvals.
+yellowColor = "#D9B600"
+yellowBackgroundColor = "#FFE45C"
+yellowTextColor = "#3D3100"
+greenColor = "#18794E"
+redColor = "#B42318"
+orangeColor = "#B54708"
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Next"
+url = "app/static/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Next"
+url = "app/static/fonts/atkinson-hyperlegible-next-latin-400-italic.woff2"
+weight = 400
+style = "italic"
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Next"
+url = "app/static/fonts/atkinson-hyperlegible-next-latin-600-normal.woff2"
+weight = 600
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Next"
+url = "app/static/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2"
+weight = 700
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Mono"
+url = "app/static/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Mono"
+url = "app/static/fonts/atkinson-hyperlegible-mono-latin-600-normal.woff2"
+weight = 600
+style = "normal"
+
+[theme.sidebar]
+backgroundColor = "#EEF1F0"
+secondaryBackgroundColor = "#FFFFFF"
